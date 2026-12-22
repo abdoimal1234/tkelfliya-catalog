@@ -59,7 +59,7 @@ function renderProducts() {
   const visible = getVisibleProducts();
   count.textContent = visible.length;
   document.querySelector("#results-title").textContent = state.category === "All categories" ? "All products" : state.category;
-  document.querySelector("#results-summary").textContent = state.search ? `Showing results for “${state.search}”` : "Handpicked finds, ready to be yours.";
+  document.querySelector("#results-summary").textContent = state.search ? `Showing results for “${state.search}”` : "Products ready for your sourcing shortlist.";
   grid.hidden = visible.length === 0;
   emptyState.hidden = visible.length !== 0;
   grid.innerHTML = visible.map((product) => `
@@ -78,7 +78,7 @@ function renderProducts() {
         </div>
         <div class="product-actions">
           <button class="add-button" type="button" data-add="${product.id}">${cart.has(product.id) ? `Added · ${cart.get(product.id)}` : "Add to cart"}</button>
-          <a class="quote-button" href="https://wa.me/8615986604623?text=${encodeURIComponent(`Hello Tkelfliya, I'd like a quote for: ${product.name}`)}" target="_blank" rel="noreferrer" aria-label="Ask about ${product.name}">↗</a>
+          <a class="quote-button" href="https://wa.me/8615986604623?text=${encodeURIComponent(`Hello CHAD MED, I'd like a quote for: ${product.name}`)}" target="_blank" rel="noreferrer" aria-label="Ask about ${product.name}">↗</a>
         </div>
       </div>
     </article>
@@ -143,7 +143,7 @@ function updateCart() {
     const product = products.find((item) => item.id === id);
     return `<article class="cart-row"><img src="${imageUrl(product.image, 120)}" alt="" /><div><h3>${product.name}</h3><p>${money(product.price)}</p><div class="quantity-control"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${amount}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Increase quantity">+</button></div></div><button class="remove-item" type="button" data-remove-item="${id}" aria-label="Remove ${product.name}">×</button></article>`;
   }).join("");
-  document.querySelector("#checkout-link").href = `https://wa.me/8615986604623?text=${encodeURIComponent(`Hello Tkelfliya, I'd like a quote for these products: ${items.map(([id, amount]) => `${products.find((product) => product.id === id).name} (x${amount})`).join(", ")}. Estimated subtotal: ${money(total)}.`)}`;
+  document.querySelector("#checkout-link").href = `https://wa.me/8615986604623?text=${encodeURIComponent(`Hello CHAD MED, I'd like a quote for these products: ${items.map(([id, amount]) => `${products.find((product) => product.id === id).name} (x${amount})`).join(", ")}. Estimated subtotal: ${money(total)}.`)}`;
   document.querySelectorAll("[data-quantity]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.quantity;
     const next = cart.get(id) + Number(button.dataset.change);
